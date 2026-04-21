@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Quiz Scoreboard</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --accent-red: #ff4d4d;
+            --accent-blue: #38bdf8;
+            --accent-gold: #fbbf24;
+            --text-main: #f8fafc;
+        }
+
+        * {
+            box-sizing: border-box;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: var(--bg-gradient);
+            background-attachment: fixed;
+            color: var(--text-main);
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin: 0;
+            background: linear-gradient(to right, #fff, #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -1px;
+        }
+
+        .header p {
+            color: #94a3b8;
+            margin-top: 10px;
+            font-size: 1.1rem;
+        }
+
+        .scoreboard {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            width: 100%;
+            max-width: 1100px;
+        }
+
+        .team-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 40px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .team-card::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 6px;
+        }
+
+        /* Warna Spesifik Tim */
+        .team-1::before { background: var(--accent-red); box-shadow: 0 0 20px var(--accent-red); }
+        .team-2::before { background: var(--accent-blue); box-shadow: 0 0 20px var(--accent-blue); }
+        .team-3::before { background: var(--accent-gold); box-shadow: 0 0 20px var(--accent-gold); }
+
+        .team-name {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #fff;
+            border: none;
+            background: transparent;
+            text-align: center;
+            width: 100%;
+            outline: none;
+        }
+
+        .score-display {
+            font-size: 6rem;
+            font-weight: 800;
+            margin: 30px 0;
+            font-variant-numeric: tabular-nums;
+            text-shadow: 0 0 30px rgba(255,255,255,0.1);
+        }
+
+        .controls {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 12px;
+            padding: 15px 10px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 1rem;
+            color: white;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .btn-plus { color: #4ade80; border: 1px solid rgba(74, 222, 128, 0.3); }
+        .btn-minus { color: #f87171; border: 1px solid rgba(248, 113, 113, 0.3); }
+
+        .footer-tools {
+            margin-top: 60px;
+            display: flex;
+            gap: 20px;
+        }
+
+        .btn-reset {
+            background: transparent;
+            border: 1px solid #475569;
+            color: #94a3b8;
+            padding: 12px 24px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .btn-reset:hover {
+            border-color: #f87171;
+            color: #f87171;
+        }
+
+        @media (max-width: 900px) {
+            .scoreboard { grid-template-columns: 1fr; max-width: 400px; }
+            .header h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>GRAND CHAMPIONSHIP</h1>
+        <p>Sistem Penghitungan Skor Digital</p>
+    </div>
+
+    <div class="scoreboard">
+        <!-- Tim 1 -->
+        <div class="team-card team-1">
+            <input type="text" class="team-name" value="TIM MERAH">
+            <div class="score-display" id="score1">0</div>
+            <div class="controls">
+                <button class="btn btn-plus" onclick="updateScore('score1', 100)">+100</button>
+                <button class="btn btn-plus" onclick="updateScore('score1', 50)">+50</button>
+                <button class="btn btn-minus" onclick="updateScore('score1', -100)">-100</button>
+                <button class="btn btn-minus" onclick="updateScore('score1', -50)">-50</button>
+            </div>
+        </div>
+
+        <!-- Tim 2 -->
+        <div class="team-card team-2">
+            <input type="text" class="team-name" value="TIM BIRU">
+            <div class="score-display" id="score2">0</div>
+            <div class="controls">
+                <button class="btn btn-plus" onclick="updateScore('score2', 100)">+100</button>
+                <button class="btn btn-plus" onclick="updateScore('score2', 50)">+50</button>
+                <button class="btn btn-minus" onclick="updateScore('score2', -100)">-100</button>
+                <button class="btn btn-minus" onclick="updateScore('score2', -50)">-50</button>
+            </div>
+        </div>
+
+        <!-- Tim 3 -->
+        <div class="team-card team-3">
+            <input type="text" class="team-name" value="TIM KUNING">
+            <div class="score-display" id="score3">0</div>
+            <div class="controls">
+                <button class="btn btn-plus" onclick="updateScore('score3', 100)">+100</button>
+                <button class="btn btn-plus" onclick="updateScore('score3', 50)">+50</button>
+                <button class="btn btn-minus" onclick="updateScore('score3', -100)">-100</button>
+                <button class="btn btn-minus" onclick="updateScore('score3', -50)">-50</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-tools">
+        <button class="btn-reset" onclick="resetAll()">RESET SEMUA DATA</button>
+    </div>
+
+    <script>
+        function updateScore(id, val) {
+            const scoreElement = document.getElementById(id);
+            let currentScore = parseInt(scoreElement.innerText);
+            let newScore = currentScore + val;
+            
+            // Animasi angka sederhana
+            scoreElement.style.transform = "scale(1.1)";
+            scoreElement.innerText = newScore;
+            
+            setTimeout(() => {
+                scoreElement.style.transform = "scale(1)";
+            }, 100);
+        }
+
+        function resetAll() {
+            if(confirm("Hapus semua skor dan mulai ulang?")) {
+                document.querySelectorAll('.score-display').forEach(el => {
+                    el.innerText = '0';
+                });
+            }
+        }
+    </script>
+</body>
+</html>
